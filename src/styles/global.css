@@ -185,35 +185,152 @@
   transform: none;
 }
 
-/* Tarjetas 3D de ritmos */
-.flip-card {
-  perspective: 1200px;
-}
-
-.flip-inner {
+/* Tarjetas con imagen de fondo: título superpuesto y botón */
+.image-card {
   position: relative;
-  height: 100%;
-  width: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+  display: block;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: #0b0b0b;
+  isolation: isolate;
+  container-type: inline-size;
 }
 
-.flip-card:hover .flip-inner,
-.flip-card:focus-within .flip-inner {
-  transform: rotateY(180deg);
-}
-
-.flip-face {
+.image-card-media {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  border-radius: 1rem;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  z-index: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
-.flip-back {
-  transform: rotateY(180deg);
+.image-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.38) 0%,
+    rgba(5, 5, 5, 0.52) 45%,
+    rgba(5, 5, 5, 0.82) 100%
+  );
+}
+
+.image-card:hover .image-card-media,
+.image-card:focus-within .image-card-media {
+  transform: scale(1.05);
+}
+
+.image-card-title {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 9cqw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.65);
+}
+
+.image-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(5, 5, 5, 0.85);
+  color: #ffffff;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.image-card:hover .image-card-btn,
+.image-card:focus-within .image-card-btn {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #050505;
+}
+
+@media (min-width: 640px) {
+  .image-card-btn {
+    min-width: 9.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    line-height: 1;
+  }
+}
+
+/* Variante desplegable para los ritmos */
+.rhythm-card summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.rhythm-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.rhythm-card summary::marker {
+  content: "";
+}
+
+.rhythm-card .rhythm-label-close {
+  display: none;
+}
+
+.rhythm-card[open] .rhythm-label-open {
+  display: none;
+}
+
+.rhythm-card[open] .rhythm-label-close {
+  display: inline;
+}
+
+.rhythm-card[open] .image-card-btn {
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #ffffff;
+}
+
+.rhythm-panel {
+  animation: rhythm-panel-in 0.35s ease both;
+}
+
+.rhythm-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.65rem;
+}
+
+.rhythm-list li + li::before {
+  content: "·";
+  margin-right: 0.65rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes rhythm-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -227,7 +344,16 @@
     transition: none !important;
   }
 
-  .flip-inner {
+  .image-card-media {
     transition: none;
+  }
+
+  .image-card:hover .image-card-media,
+  .image-card:focus-within .image-card-media {
+    transform: none;
+  }
+
+  .rhythm-panel {
+    animation: none;
   }
 }
